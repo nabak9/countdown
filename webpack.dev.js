@@ -5,12 +5,15 @@ const path = require('path');
 module.exports = merge(common, {
     mode: 'development',
     devtool: 'inline-source-map',
+    output: {
+        publicPath: '/'
+    },
     devServer: {
-        watchContentBase: true,
-        publicPath: '/',
-        hot: true,
-        contentBase: path.join(__dirname, 'dist'),
-        inline: true
+        static: {
+            directory: path.join(__dirname, 'dist'),
+            watch: true
+        },
+        hot: true
     },
     optimization: {
         usedExports: true
