@@ -5,6 +5,8 @@
         "module": "esnext",
         "target": "es2017",
         "esModuleInterop": true,
+        "strict": true,
+        "skipLibCheck": true,
         "jsxFactory": "Aurum.factory",
         "jsxFragmentFactory": "Aurum.fragment",
         "jsx": "react",

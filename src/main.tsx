@@ -24,18 +24,26 @@ function renderInputs(): Renderable {
             <input
                 type="text"
                 value={originalMinutes}
-                onInput={(e) =>
-                    handleMinutesChange((e.target as HTMLInputElement).value)
-                }
+                onInput={(e) => {
+                    if (e) {
+                        handleMinutesChange(
+                            (e.target as HTMLInputElement).value
+                        );
+                    }
+                }}
                 class="minutes-input"
             />
             <span class="input-unit">min</span>
             <input
                 type="text"
                 value={originalSeconds}
-                onInput={(e) =>
-                    handleSecondsChange((e.target as HTMLInputElement).value)
-                }
+                onInput={(e) => {
+                    if (e) {
+                        handleSecondsChange(
+                            (e.target as HTMLInputElement).value
+                        );
+                    }
+                }}
                 class="seconds-input"
             />
             <span class="input-unit">s</span>
@@ -83,7 +91,11 @@ function startCountdown() {
     const totalTime = computeOriginalSeconds();
     cancellationToken.animationLoop(tickTime);
 
-    function tickTime(time: number): void {
+    function tickTime(time?: number): void {
+        if (time === undefined) {
+            return;
+        }
+
         if (startTime === undefined) {
             startTime = time;
         }

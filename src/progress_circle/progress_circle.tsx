@@ -7,7 +7,11 @@ export function ProgressCircle(props: ProgressCircleProps): Renderable {
         <canvas
             width="250"
             height="250"
-            onAttach={(canvasElement) => initCanvas(canvasElement)}
+            onAttach={(canvasElement) => {
+                if (canvasElement) {
+                    initCanvas(canvasElement);
+                }
+            }}
         ></canvas>
     );
 
@@ -18,7 +22,12 @@ export function ProgressCircle(props: ProgressCircleProps): Renderable {
                 status === CountdownStatus.STOPPED && cancellationToken.cancel()
         );
 
-        const context = canvasElem.getContext('2d');
+        const maybeContext = canvasElem.getContext('2d');
+        if (!maybeContext) {
+            return;
+        }
+        const context: CanvasRenderingContext2D = maybeContext;
+
         context.lineCap = 'round';
 
         const x = canvasElem.width / 2;
@@ -31,7 +40,11 @@ export function ProgressCircle(props: ProgressCircleProps): Renderable {
         let startTime: number;
         let degreesPerSecond: number;
 
-        cancellationToken.animationLoop((time: number) => {
+        cancellationToken.animationLoop((time?: number) => {
+            if (time === undefined) {
+                return;
+            }
+
             context.clearRect(0, 0, canvasElem.width, canvasElem.height);
 
             drawCircle(radEnd, '#b1b1b1');
