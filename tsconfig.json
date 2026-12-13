@@ -6,6 +6,7 @@
         "target": "es2017",
         "esModuleInterop": true,
         "jsxFactory": "Aurum.factory",
+        "jsxFragmentFactory": "Aurum.fragment",
         "jsx": "react",
         "moduleResolution": "node"
     },

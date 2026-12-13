@@ -2,6 +2,7 @@ import {
     Aurum,
     CancellationToken,
     DataSource,
+    dsMap,
     Renderable,
     Switch,
     SwitchCase
@@ -17,7 +18,7 @@ const countDownStatus = new DataSource(CountdownStatus.STOPPED);
 
 let cancellationToken: CancellationToken;
 
-function renderInputs(): DataSource<Renderable> {
+function renderInputs(): Renderable {
     return (
         <div class="inputs">
             <input
@@ -42,7 +43,7 @@ function renderInputs(): DataSource<Renderable> {
     );
 }
 
-function renderStartButton(): DataSource<Renderable> {
+function renderStartButton(): Renderable {
     return (
         <button
             onClick={() => startCountdown()}
@@ -50,7 +51,7 @@ function renderStartButton(): DataSource<Renderable> {
                 originalMinutes,
                 originalSeconds
             ])
-                .map(() => computeOriginalSeconds() === 0)
+                .transform(dsMap(() => computeOriginalSeconds() === 0))
                 .withInitial(computeOriginalSeconds() === 0)}
         >
             START
@@ -58,11 +59,11 @@ function renderStartButton(): DataSource<Renderable> {
     );
 }
 
-function renderStopButton(): DataSource<Renderable> {
+function renderStopButton(): Renderable {
     return <button onClick={() => stopCountdown()}>STOP</button>;
 }
 
-function Countdown(): DataSource<Renderable> {
+function Countdown(): Renderable {
     return (
         <div>
             <ProgressCircle
