@@ -39,8 +39,11 @@
         "aurumjs": "0.9.55"
     },
     "overrides": {
+        "css-select": "7.0.0",
         "css-what": "8.1.0",
+        "domutils": "4.1.2",
         "glob": "14.0.9",
+        "htmlparser2": "12.0.0",
         "minimatch": "11.0.13",
         "uuid": "11.1.1"
     }
